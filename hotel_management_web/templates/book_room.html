@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Room | Grand TAJ Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                  url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    header {
+      text-align: center;
+      font-size: 2.2em;
+      padding: 20px 0;
+      font-weight: bold;
+      color: #ffcc00;
+      text-shadow: 0 0 15px #000;
+      animation: slideDown 1s ease-in-out;
+    }
+
+    nav {
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin: 0 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #ffcc00;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ffcc00;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      width: 400px;
+      margin: 60px auto;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+      animation: fadeInUp 1.2s ease-in-out;
+      text-align: center;
+    }
+
+    label {
+      font-weight: bold;
+      color: #ffcc00;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      outline: none;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 10px #ffcc00;
+    }
+
+    button {
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #fff200;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffcc00;
+    }
+
+    .alert {
+      margin-top: 15px;
+      color: #ff4444;
+      font-weight: bold;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>🛏️ Book a Room</header>
+
+  <nav>
+    <a href="{{ url_for('home') }}">🏠 Home</a>
+    <a href="{{ url_for('add_customer') }}">👤 Add Customer</a>
+    <a href="{{ url_for('records') }}">📜 Records</a>
+  </nav>
+
+  <div class="container">
+    <h2>🛏️ Book a Room</h2>
+  <form method="post" class="form-box">
+    <input type="text" name="cid" placeholder="Enter Customer ID" required><br>
+    <label>Select Room:</label><br>
+    <select name="room_no" required>
+      {% for room_no, data in rooms.items() if data.status == 'Available' %}
+      <option value="{{ room_no }}">Room {{ room_no }} ({{ data.type }} - ₹{{ data.price }})</option>
+      {% endfor %}
+    </select><br>
+    <input type="number" name="days" placeholder="Number of Days" required><br>
+    <button type="submit">✅ Book Room</button>
+  </form>
+  </div>
+  <div style="text-align:center; margin-top:30px;">
+  <a href="{{ url_for('home') }}" 
+     style="display:inline-block; 
+            background:#ffcc00; 
+            color:#000; 
+            padding:10px 20px; 
+            border-radius:10px; 
+            text-decoration:none; 
+            font-weight:600; 
+            transition:0.3s;">
+    🔙 Back to Home
+  </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .records-container {
+    text-align: center;
+    margin-top: 70px;
+    animation: slideUp 1.2s ease-in-out;
+  }
+
+  .records-container h2 {
+    color: #ffcc00;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .records-container p {
+    color: #ddd;
+    font-size: 15px;
+    margin-bottom: 25px;
+  }
+
+  table {
+    width: 85%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+  }
+
+  th {
+    background: rgba(255, 204, 0, 0.25);
+    color: #ffcc00;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  td {
+    color: #fff;
+  }
+
+  tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+  }
+
+  .status {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .available { background: #4CAF50; color: #fff; }
+  .booked { background: #FFD700; color: #000; }
+  .checkedin { background: #FF4500; color: #fff; }
+  .checkedout { background: #007BFF; color: #fff; }
+
+  .back-btn {
+    display: inline-block;
+    background: #ffcc00;
+    color: #000;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 25px;
+    transition: 0.3s;
+  }
+
+  .back-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.05);
+  }
+</style>
+
+<div class="records-container">
+  <h2>📜 Booking & Room Records</h2>
+  <p>View all rooms, their types, prices, and current booking status below.</p>
+
+  {% if rooms %}
+  <table>
+    <tr>
+      <th>Room No</th>
+      <th>Room Type</th>
+      <th>Price (₹)</th>
+      <th>Status</th>
+    </tr>
+    {% for room_no, details in rooms.items() %}
+    <tr>
+      <td>{{ room_no }}</td>
+      <td>{{ details.type }}</td>
+      <td>{{ details.price }}</td>
+      <td>
+        {% if details.status == 'Available' %}
+          <span class="status available">🟢 Available</span>
+        {% elif details.status == 'Booked' %}
+          <span class="status booked">🟡 Booked</span>
+        {% elif details.status == 'Checked-In' %}
+          <span class="status checkedin">🔴 Checked-In</span>
+        {% elif details.status == 'Checked-Out' %}
+          <span class="status checkedout">🔵 Checked-Out</span>
+        {% else %}
+          <span class="status">-</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#ccc;">No room records found.</p>
+  {% endif %}
+
+  <a href="{{ url_for('home') }}" class="back-btn">🔙 Back to Home</a>
+</div>
+{% endblock %}

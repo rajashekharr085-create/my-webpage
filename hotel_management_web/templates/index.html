@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  /* Smaller navigation buttons */
+  nav {
+    margin-top: 8px;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    margin: 0 4px;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: #ffcc00;
+    color: #000;
+    transform: scale(1.05);
+  }
+
+  /* Home container styling */
+  .home-container {
+    text-align: center;
+    margin-top: 60px;
+    animation: slideUp 1.2s ease-in-out;
+  }
+
+  .home-container h2 {
+    color: #ffcc00;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .home-container p {
+    width: 65%;
+    margin: 0 auto 25px auto;
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Room table styling */
+  table {
+    width: 75%;
+    margin: 25px auto;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+  }
+
+  th {
+    background: rgba(255, 204, 0, 0.25);
+    color: #ffcc00;
+  }
+
+  td {
+    color: #fff;
+  }
+
+  tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+  }
+
+  /* Status badges */
+  .status {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .available { background: #4CAF50; color: #fff; }
+  .booked { background: #FFD700; color: #000; }
+  .checkedin { background: #FF4500; color: #fff; }
+
+  /* Animations */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+
+<div class="home-container">
+  <h2>🏨 Welcome to Grand TAJ Hotel</h2>
+  <p>Experience luxury and comfort at its finest.<br>
+  Manage bookings, customers, check-ins, and check-outs with ease.</p>
+
+  <h3 style="color:#ffcc00; margin-bottom:10px;">🏠 Current Room Availability</h3>
+  {% if rooms %}
+  <table>
+    <tr>
+      <th>Room No</th>
+      <th>Type</th>
+      <th>Price (₹)</th>
+      <th>Status</th>
+    </tr>
+    {% for room_no, details in rooms.items() %}
+    <tr>
+      <td>{{ room_no }}</td>
+      <td>{{ details.type }}</td>
+      <td>{{ details.price }}</td>
+      <td>
+        {% if details.status == 'Available' %}
+          <span class="status available">🟢 Available</span>
+        {% elif details.status == 'Booked' %}
+          <span class="status booked">🟡 Booked</span>
+        {% elif details.status == 'Checked-In' %}
+          <span class="status checkedin">🔴 Checked-In</span>
+        {% else %}
+          <span class="status">{{ details.status }}</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#ccc;">No room data available yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

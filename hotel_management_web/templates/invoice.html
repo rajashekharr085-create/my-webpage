@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="invoice-container">
+    <h2>🧾 Hotel Invoice</h2>
+
+    {% if invoice %}
+      <div class="invoice-box">
+        <table>
+          <tr><th>Customer Name</th><td>{{ invoice.name }}</td></tr>
+          <tr><th>Room Number</th><td>{{ invoice.room_no }}</td></tr>
+          <tr><th>Room Type</th><td>{{ invoice.type }}</td></tr>
+          <tr><th>Price per Night</th><td>₹{{ invoice.price }}</td></tr>
+          <tr><th>Days Stayed</th><td>{{ invoice.days }}</td></tr>
+          <tr><th>Total Amount</th><td><b>₹{{ invoice.total }}</b></td></tr>
+        </table>
+        <p class="thankyou">🙏 Thank you for staying at Grand TAJ Hotel!</p>
+      </div>
+    {% else %}
+      <form method="post" class="form-box">
+        <input type="text" name="cid" placeholder="Enter Customer ID" required><br>
+        <button type="submit">🧾 Generate Invoice</button>
+      </form>
+      {% if message %}
+        <p class="message">{{ message }}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <style>
+    body {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .invoice-container {
+      background: rgba(255,255,255,0.1);
+      width: 500px;
+      margin: 100px auto;
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+
+    h2 {
+      color: #ffcc00;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      margin: 15px 0;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      text-align: left;
+    }
+
+    th {
+      color: #ffcc00;
+    }
+
+    .thankyou {
+      margin-top: 20px;
+      color: #00ff99;
+      font-weight: bold;
+    }
+
+    .form-box input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form-box button {
+      background-color: #ffcc00;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-box button:hover {
+      background-color: #fff;
+      transform: scale(1.05);
+    }
+
+    .message {
+      color: #ff6666;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+{% endblock %}

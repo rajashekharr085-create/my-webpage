@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🏨 Grand TAJ Hotel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                  url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 0;
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      animation: slideDown 1s ease-in-out;
+    }
+
+    header .logo {
+      width: 65px;
+      vertical-align: middle;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    header h1 {
+      display: inline-block;
+      color: #ffcc00;
+      font-size: 1.9em;
+      text-shadow: 0 0 10px #000;
+      vertical-align: middle;
+      margin: 0;
+    }
+
+    nav {
+      margin-top: 12px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;          /* 👈 smaller padding */
+      border-radius: 8px;         /* 👈 smoother shape */
+      margin: 0 5px;
+      font-size: 0.9rem;          /* 👈 smaller text */
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: #ffcc00;
+      color: #000;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #ffcc00;
+    }
+
+    main {
+      min-height: 70vh;
+      padding: 40px;
+      text-align: center;
+      animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #bbb;
+      font-size: 0.85em;
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Hotel Logo" class="logo">
+    <h1>🏨 GRAND TAJ HOTEL</h1>
+    <nav>
+      <a href="{{ url_for('home') }}">🏠 Home</a>
+      <a href="{{ url_for('add_customer') }}">👤 Add Customer</a>
+      <a href="{{ url_for('book_room') }}">🛏️ Book Room</a>
+      <a href="{{ url_for('checkin') }}">🔑 Check-In</a>
+      <a href="{{ url_for('checkout') }}">💳 Check-Out</a>
+      <a href="{{ url_for('records') }}">📜 Records</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    © 2025 Grand TAJ Hotel | All Rights Reserved
+  </footer>
+</body>
+</html>

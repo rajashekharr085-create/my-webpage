@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    margin: 0 4px;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: #ffcc00;
+    color: #000;
+    transform: scale(1.05);
+  }
+
+  .customers-container {
+    text-align: center;
+    margin-top: 60px;
+    animation: slideUp 1.2s ease-in-out;
+  }
+
+  .customers-container h2 {
+    color: #ffcc00;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .customers-container p {
+    color: #ddd;
+    font-size: 15px;
+    margin-bottom: 25px;
+  }
+
+  .customers-table {
+    width: 85%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+  }
+
+  th {
+    background: rgba(255, 204, 0, 0.25);
+    color: #ffcc00;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+  }
+
+  td {
+    color: #fff;
+  }
+
+  tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+  }
+
+  .count-box {
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 25px;
+    border-radius: 10px;
+    width: fit-content;
+    color: #ffcc00;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+
+<div class="customers-container">
+  <h2>👥 Registered Customers</h2>
+  <p>Here you can view all customers currently stored in the system.</p>
+
+  <div class="count-box">
+    Total Customers: {{ customers|length }}
+  </div>
+
+  {% if customers %}
+  <table class="customers-table">
+    <tr>
+      <th>Customer ID</th>
+      <th>Full Name</th>
+      <th>Phone Number</th>
+      <th>Address</th>
+      <th>Room No</th>
+      <th>Status</th>
+    </tr>
+    {% for c in customers %}
+    <tr>
+      <td>{{ c.cid }}</td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.phone }}</td>
+      <td>{{ c.address }}</td>
+      <td>{{ c.room_no if c.room_no else '-' }}</td>
+      <td>
+        {% if c.status == 'Checked-In' %}
+          <span style="color:#00ff88;">🔴 Checked-In</span>
+        {% elif c.status == 'Checked-Out' %}
+          <span style="color:#00aaff;">🔵 Checked-Out</span>
+        {% elif c.status == 'Booked' %}
+          <span style="color:#ffcc00;">🟡 Booked</span>
+        {% else %}
+          <span style="color:#ccc;">-</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#ccc;">No customers found yet.</p>
+  {% endif %}
+</div>
+<div style="text-align:center; margin-top:30px;">
+  <a href="{{ url_for('home') }}" 
+     style="display:inline-block; 
+            background:#ffcc00; 
+            color:#000; 
+            padding:10px 20px; 
+            border-radius:10px; 
+            text-decoration:none; 
+            font-weight:600; 
+            transition:0.3s;">
+    🔙 Back to Home
+  </a>
+</div>
+
+{% endblock %}

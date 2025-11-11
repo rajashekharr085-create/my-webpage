@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("{{ url_for('static', filename='images/hotel_bg.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .checkin-container {
+    background: rgba(255, 255, 255, 0.1);
+    width: 320px;
+    margin: 100px auto;
+    padding: 25px 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    animation: slideUp 0.8s ease-in-out;
+  }
+
+  h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+    font-size: 22px;
+  }
+
+  form input {
+    width: 85%;
+    padding: 6px 8px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* ✅ Custom button class to override ALL global CSS */
+  .tiny-btn {
+    background: #ffcc00 !important;
+    color: #000 !important;
+    border: none !important;
+    padding: 4px 10px !important;   /* << smaller button */
+    border-radius: 5px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: 0.3s ease !important;
+    display: inline-block !important;
+  }
+
+  .tiny-btn:hover {
+    background: #fff !important;
+    color: #000 !important;
+    transform: scale(1.05);
+  }
+
+  .back-btn {
+    display: inline-block !important;
+    margin-top: 12px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffcc00 !important;
+    padding: 4px 10px !important;
+    border-radius: 5px !important;
+    text-decoration: none !important;
+    font-size: 12px !important;
+    transition: 0.3s !important;
+  }
+
+  .back-btn:hover {
+    background: #ffcc00 !important;
+    color: #000 !important;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="checkin-container">
+  <h2>🔑 Customer Check-In</h2>
+  <form method="post">
+    <input type="text" name="cid" placeholder="Enter Customer ID" required><br>
+    <button type="submit" class="tiny-btn">✅ Check In</button>
+  </form>
+  <a href="{{ url_for('home') }}" class="back-btn">🔙 Back to Home</a>
+</div>
+{% endblock %}
